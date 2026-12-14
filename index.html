@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saini Calculator</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #eef2f7;
+  padding: 15px;
+}
+.container {
+  max-width: 450px;
+  margin: 25px auto;
+  background: white;
+  padding: 22px;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px #0002;
+}
+h2 {
+  text-align: center;
+  color: #4935a5;
+}
+label {
+  display: block;
+  margin-top: 18px;
+  font-weight: bold;
+}
+input {
+  width: 100%;
+  padding: 14px;
+  margin-top: 7px;
+  box-sizing: border-box;
+  font-size: 18px;
+  border: 1px solid #ccc;
+  border-radius: 9px;
+}
+.result {
+  background: #e8f5e9;
+  padding: 15px;
+  margin-top: 22px;
+  border-radius: 12px;
+}
+.total {
+  font-size: 30px;
+  color: green;
+  font-weight: bold;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  background: #4935a5;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h2>SAINI CALCULATOR</h2>
+
+<label>सामान की कीमत (₹)</label>
+<input type="number" id="price" value="100" oninput="calculate()">
+
+<label>Tax (%)</label>
+<input type="number" id="tax" value="18" oninput="calculate()">
+
+<label>Transport (%)</label>
+<input type="number" id="transport" value="93" oninput="calculate()">
+
+<div class="result">
+<p>सामान: ₹<span id="p">100.00</span></p>
+<p>Tax: ₹<span id="t">18.00</span></p>
+<p>Transport: ₹<span id="tr">93.00</span></p>
+<hr>
+<p><b>Grand Total</b></p>
+<div class="total">₹<span id="total">211.00</span></div>
+</div>
+
+<button onclick="resetCalc()">RESET</button>
+
+</div>
+
+<script>
+function calculate() {
+  let p = Math.max(0, Number(document.getElementById("price").value) || 0);
+  let tax = Math.max(0, Number(document.getElementById("tax").value) || 0);
+  let trans = Math.max(0, Number(document.getElementById("transport").value) || 0);
+
+  let t = p * tax / 100;
+  let tr = p * trans / 100;
+  let total = p + t + tr;
+
+  document.getElementById("p").innerText = p.toFixed(2);
+  document.getElementById("t").innerText = t.toFixed(2);
+  document.getElementById("tr").innerText = tr.toFixed(2);
+  document.getElementById("total").innerText = total.toFixed(2);
+}
+
+function resetCalc() {
+  document.getElementById("price").value = 0;
+  document.getElementById("tax").value = 0;
+  document.getElementById("transport").value = 0;
+  calculate();
+}
+
+calculate();
+</script>
+</body>
+</html>
